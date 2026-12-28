@@ -1,0 +1,33 @@
+name: Aktualizuj dziennik i kalendarz
+on:
+  schedule:
+    - cron: '17 6,12 * * *'
+    - cron: '40 21 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: aktualizuj
+jobs:
+  aktualizuj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node aktualizuj.mjs
+        env:
+          HASLO: ${{ secrets.HASLO }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dziennik.json
+          if [ -f kalendarz.enc.json ]; then git add kalendarz.enc.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Aktualizacja danych"
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
