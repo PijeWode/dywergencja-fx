@@ -449,7 +449,7 @@ function foot(m){
 }
 function status(){if(!S.A)return;
   document.querySelectorAll('nav button').forEach(function(b){if(b.dataset.v===S.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  var t=S.A.liveTime&&new Date(S.A.liveTime.replace(/([+-]\d\d)(\d\d)$/,'$1:$2')),L=$('live');L.className='live'+(S.online?' on':'');L.innerHTML='<b><i></i>'+(S.online?'Na żywo':S.err?'Bez połączenia':'Łączę…')+'</b>'+(t&&!isNaN(t)?'Notowania z '+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Dane z '+dt(S.A.dates[n1()],1))}
+  var t=S.A.liveTime&&new Date(S.A.liveTime.replace(/([+-]\d\d)(\d\d)$/,'$1:$2')),L=$('live');L.className='live'+(S.online?' on':'');L.innerHTML='<b><i></i>'+(S.online?'Na żywo':S.err?'Bez połączenia':'Łączę…')+'</b>'+(S.online&&S.at&&t&&S.at-t<6e5?'Odświeżono '+new Date(S.at).toLocaleTimeString('pl-PL'):t&&!isNaN(t)?'Notowania z '+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}):'Dane z '+dt(S.A.dates[n1()],1))}
 function setHist(){var r=replayAll(S.H);S.rep=r.rep;S.chk=r.chk}
 function compute(){if(!S.H)return;var sc={};S.macro.forEach(function(x){sc[x.c]=x.score});S.A=merge(S.H,S.L);S.ev=calRows(S.bq,S.cal);var q9=supScores(S.ev);S.sup=q9.v;S.supN=q9.n;S.rows=PAIRS.map(function(p){return analyze(S.A,p,n1(),DAILY,sc,S.sup)}).filter(Boolean);S.log=S.online&&!ONLINE&&S.macroOk&&(S.bq.length||S.calErr)?journal(S.A,sc,S.sup):readLog();if(S.online&&mineVerify(S.mine,S.A))save(MKEY,S.mine)}
 var tH=0,tC=0,tM=0,busy=false,hb=false,cb=false,HKEY='dywergencja-historia-2',WIN=5000;
@@ -461,7 +461,7 @@ function calJob(){if(cb||Date.now()-tC<6e5)return;cb=true;fetchCal().then(functi
 async function sync(){if(busy)return;busy=true;
   try{var lv=fetchLive();lv.catch(function(){});var old=Date.now()-tH>108e5||(S.H&&S.H.dates[S.H.dates.length-1]<ny().d&&Date.now()-tH>36e5);
     if(!S.H)await histJob();else if(old)histJob().then(paint).catch(function(){});
-    S.L=await lv;S.online=true;S.err=''}
+    S.L=await lv;S.at=Date.now();S.online=true;S.err=''}
   catch(e){S.online=false;S.err='Nie mogę pobrać notowań na żywo. Pokazuję '+(tH?'ostatnie pobrane dane':'zapis z '+(S.H?dt(S.H.dates[S.H.dates.length-1],1):'–'))+' i spróbuję ponownie za chwilę.'}
   busy=false;tickPaint();macroJob();calJob();dayJob();if(S.range==='5d'&&S.view==='pary')dayJob(true)}
 // dziennik i zaszyfrowany kalendarz zapisywane na GitHubie, także gdy aplikacja jest zamknięta
