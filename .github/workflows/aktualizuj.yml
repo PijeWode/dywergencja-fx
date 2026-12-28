@@ -2,7 +2,7 @@ name: Aktualizuj dziennik i kalendarz
 on:
   schedule:
     - cron: '17 6,12 * * *'
-    - cron: '40 21 * * 1-5'
+    - cron: '40 22 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: node aktualizuj.mjs
