@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dywergencja FX</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikona-512.png"><meta name="theme-color" content="#0c1015"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3 13C10 13 13 5 23 4' stroke='%231fb58f' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M3 13c7 0 10 8 20 9' stroke='%23f0624d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://quote.cnbc.com" crossorigin><link rel="preconnect" href="https://ts-api.cnbc.com" crossorigin><meta name="referrer" content="no-referrer"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>:root{--bg:#eef1f4;--card:#fff;--card2:#f5f7f9;--ink:#12181f;--mut:#5a6673;--line:#dce2e8;--up:#0b8a6a;--dn:#d1432f;--upt:#08704f;--dnt:#b83522;--acc:#257de0;--zero:#c3ccd5;--warn:#7a4d00;--warnbg:#fdf1d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1015;--card:#141a21;--card2:#1a222b;--ink:#e9eef3;--mut:#8f9dab;--line:#253039;--up:#1fb58f;--dn:#f0624d;--upt:#3fd0aa;--dnt:#ff8370;--acc:#4a9df2;--zero:#3b4854;--warn:#f0c36a;--warnbg:#2b2415}}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--zero) transparent}html{color-scheme:light dark}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100vh;padding:22px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:0 10px 20px}.brand svg{width:26px;height:26px}
+nav button{display:flex;align-items:center;gap:11px;padding:10px;border-radius:8px;color:var(--mut);font-weight:600;text-align:left}nav button svg{width:19px;height:19px;flex:none}nav button:hover{color:var(--ink)}nav button[aria-current=page]{background:var(--card);color:var(--ink)}
+.live{margin-top:auto;padding:10px;font-size:13px;color:var(--mut);line-height:1.4}.live b{display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:600}.live i{width:8px;height:8px;border-radius:50%;background:var(--zero)}.live.on i{background:var(--up)}
+main{padding:24px 28px 60px;max-width:1800px;width:100%}h1{font-size:25px;font-weight:700;margin:0;letter-spacing:-.01em}.lead{color:var(--mut);margin:4px 0 20px;max-width:72ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c9{grid-column:span 9;min-width:0}.c12{grid-column:span 12}
+.card{background:var(--card);border-radius:12px;padding:18px;min-width:0;border:1px solid var(--line)}.card h2{font-size:15px;font-weight:700;margin:0}.card .s{color:var(--mut);font-size:13px;margin:2px 0 12px}
+.big{font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.02em}.mut{color:var(--mut)}.up{color:var(--upt)}.dn{color:var(--dnt)}.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}.hero h2{font-size:21px;line-height:1.25}.hero p{margin:8px 0 14px;color:var(--mut)}
+svg text{font:12px Manrope,"Segoe UI",system-ui,sans-serif;fill:var(--mut)}svg.ch{display:block;width:100%;touch-action:pan-y}.ch .v{fill:var(--ink);font-weight:600}
+.sig{display:block;text-align:left;width:100%;transition:border-color .15s}.sig:hover{border-color:var(--acc)}.sig .p{font-size:19px;font-weight:700}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}.dots i{width:9px;height:9px;border-radius:50%;background:var(--zero)}.dots i.u{background:var(--up)}.dots i.d{background:var(--dn)}
+.hm{display:grid;grid-template-columns:44px repeat(8,minmax(0,1fr));gap:3px;font-size:13px}.hm span{display:grid;place-items:center;color:var(--mut);font-weight:600;min-height:36px}.hm button{border-radius:5px;min-height:36px;font-weight:600;background:var(--card2)}.hm button:hover{outline:2px solid var(--acc)}
+.pl{padding:8px;max-height:calc(100vh - 130px);overflow:auto;position:sticky;top:16px}.pl button{display:grid;grid-template-columns:1fr auto;width:100%;padding:8px 10px;border-radius:8px;text-align:left;align-items:center;gap:0 8px}.pl button:hover{background:var(--card2)}.pl button[aria-pressed=true]{background:var(--card2);box-shadow:inset 3px 0 var(--acc)}.pl b{font-weight:600}.pl small{color:var(--mut)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}.facts small{display:block;color:var(--mut);font-size:13px}.facts b{font-weight:600}
+.t{display:grid;grid-template-columns:20px 1fr;gap:4px 8px;padding:10px 0;border-top:1px solid var(--line)}.t:first-of-type{border:0}.t small{grid-column:2;color:var(--mut);font-size:13px}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 6px}.lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{border-collapse:collapse;width:100%}th{font-weight:600;color:var(--mut);font-size:13px;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}tr:last-child td{border:0}.scroll{overflow:auto;max-height:420px}
+.seg{display:inline-flex;background:var(--card2);border-radius:8px;padding:3px}.seg button{padding:5px 12px;border-radius:6px;color:var(--mut);font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 16px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:7px;z-index:9;opacity:0;white-space:pre-line;max-width:240px}
+.foot{color:var(--mut);font-size:13px;margin-top:26px;max-width:90ch}
+.stack{display:grid;gap:16px;align-content:start}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.wrap{white-space:normal;min-width:190px}
+input:not([type=checkbox]):not([type=file]){font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}input::placeholder{color:var(--mut)}input.act:not([type=file]){width:84px;padding:4px 8px}
+.form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.form label{font-size:13px;color:var(--mut)}.form input{font-size:15px;margin-top:4px}.btns{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--card2);border-radius:7px;padding:8px 14px;font-weight:600;cursor:pointer}.btn:hover{border-color:var(--acc)}.bu{color:var(--upt)}.bd{color:var(--dnt)}
+.imp{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--zero);margin-right:8px}.imp.m{background:#d28e05}.imp.h{background:var(--dn)}.chk{color:var(--mut);font-size:14px;cursor:pointer}/* zgodny schemat kolorów, inaczej Chrome maluje przezroczysty widżet na biało */.tradingview-widget-container,.tradingview-widget-container iframe{color-scheme:light}.steps{margin:8px 0 10px;padding-left:20px}.steps li{margin:4px 0}a{color:var(--acc)}#ev th{position:sticky;top:0;background:var(--card);z-index:1}tr.nxt td{border-top:2px solid var(--acc)}details summary{cursor:pointer;font-weight:700}tr.fut td{color:var(--mut)}tr.fut b{color:var(--ink)}
+@media(max-width:1080px){.c3,.c4{grid-column:span 6}.c5,.c7,.c8,.c9,.pl{grid-column:span 12}.hero{grid-template-columns:minmax(0,1fr)}.pl{position:static;max-height:300px}}
+@media(max-width:720px){.app{display:block}nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;background:var(--card);border:0;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}.brand,.live{display:none}nav button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;font-size:11px;padding:6px 2px}nav button[aria-current=page]{background:var(--card2)}main{padding:18px 14px 100px}.c3,.c4,.c6{grid-column:span 12}.two,.form{grid-template-columns:minmax(0,1fr)}.c3.half{grid-column:span 6}.hm{grid-template-columns:34px repeat(8,minmax(0,1fr));font-size:11px;gap:2px}.hm button,.hm span{min-height:32px}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.load{min-height:60vh;display:grid;align-content:center}
+</style></head><body><div class="app"><nav aria-label="Widoki"><div class="brand"><svg viewBox="0 0 26 26" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 13C10 13 13 5 23 4" stroke="var(--up)"/><path d="M3 13c7 0 10 8 20 9" stroke="var(--dn)"/></svg>Dywergencja</div><button data-v="pulpit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg>Pulpit</button><button data-v="pary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>Pary</button><button data-v="kalendarz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalendarz</button><button data-v="wyniki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>Sprawdzalność</button><button data-v="kraje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10M10 21V4M16 21v-8M21 21H3"/></svg>Gospodarki</button><div class="live" id="live"></div></nav><main id="m"></main></div><div id="tip" role="status"></div>
+<script>
+// ===== SILNIK STRATEGII: ten sam kod liczy test na historii i prognozy na żywo =====
+var CCY=['USD','EUR','GBP','JPY','CHF','CAD','AUD','NZD'];
+var Y2={USD:'US2Y',EUR:'DE2Y-DE',GBP:'GB2Y-GB',JPY:'JP2Y-JP',CHF:'CH2Y-CH',CAD:'CA2Y-CA',AUD:'AU2Y-AU',NZD:'NZ2Y-NZ'};
+var FX={EUR:['EUR=',1],GBP:['GBP=',1],AUD:['AUD=',1],NZD:['NZD=',1],JPY:['JPY=',-1],CHF:['CHF=',-1],CAD:['CAD=',-1]};
+var PAIRS=['EURUSD','GBPUSD','AUDUSD','NZDUSD','USDJPY','USDCHF','USDCAD','AUDNZD','AUDCHF','AUDJPY','EURGBP','EURCHF','EURJPY','GBPJPY','GBPCHF','EURAUD','GBPAUD','EURNZD','GBPNZD','NZDJPY','CADJPY','AUDCAD','NZDCAD','NZDCHF','CADCHF','CHFJPY','EURCAD','GBPCAD'];
+// bezpieczna przystań (+) kontra waluta wrażliwa na ryzyko (-)
+var HAVEN={JPY:2,CHF:2,USD:1,EUR:0,GBP:-0.5,CAD:-1,AUD:-2,NZD:-2};
+function sgn(x){return x>0?1:x<0?-1:0}
+function sdv(a){if(!a.length)return 0;var m=0,s=0,i;for(i=0;i<a.length;i++)m+=a[i];m/=a.length;for(i=0;i<a.length;i++)s+=(a[i]-m)*(a[i]-m);return Math.sqrt(s/a.length)}
+// usuwa pojedyncze błędne odczyty rentowności (skok >0,6 pp i powrót)
+function clean(A){Object.keys(Y2).forEach(function(c){var v=A[Y2[c]];for(var i=1;i<v.length;i++)if(v[i]!=null&&v[i-1]!=null&&Math.abs(v[i]-v[i-1])>0.6&&(i+1>=v.length||Math.abs(v[i+1]-v[i-1])<0.6))v[i]=v[i-1]});return A}
+function usdVal(A,c,i){if(c==='USD')return 1;var p=A[FX[c][0]][i];return p==null?null:(FX[c][1]>0?p:1/p)}
+function price(A,p,i){var a=usdVal(A,p.slice(0,3),i),b=usdVal(A,p.slice(3),i);return a==null||b==null?null:a/b}
+function spread(A,p,i){var a=A[Y2[p.slice(0,3)]][i],b=A[Y2[p.slice(3)]][i];return a==null||b==null?null:a-b}
+// T = ustawienia okien: dzienne {L:20,S:5,V:60}
+var DAILY={L:20,S:5,V:60,fast:0.30};
+function regime(A,i,T){
+  T=T||DAILY;
+  var d=A['US10Y'][i]-A['US10Y'][i-T.L],vix=A['.VIX'][i],spx=A['.SPX'][i]/A['.SPX'][i-Math.max(2,T.S*2)]-1;
+  var off=vix>=25||(vix>=20&&spx<-0.03);
+  return {id:Math.abs(d)>=T.fast?(d>0?1:4):(d>=0?2:3),d10:d,vix:vix,spx:spx,off:off};
+}
+// ocena waluty wynikająca z reżimu rentowności US10Y / nastroju
+function regimeScore(A,c,i,R){
+  var y=A[Y2[c]][i];
+  if(R.off||R.id===4)return HAVEN[c];
+  if(R.id===1)return c==='USD'?2:(y<2.5?-1:0);
+  if(R.id===2)return (y-3)/1.5;
+  return c==='USD'?-1:-HAVEN[c]/2;
+}
+function analyze(A,p,i,T,macro,sup){
+  T=T||DAILY;if(i<T.V+1)return null;
+  var a=p.slice(0,3),b=p.slice(3),s=spread(A,p,i),sL=spread(A,p,i-T.L),sS=spread(A,p,i-T.S),px=price(A,p,i),pL=price(A,p,i-T.L);
+  if([s,sL,sS,px,pL].some(function(x){return x==null}))return null;
+  var ds=[],dp=[],k;for(k=i-T.V+1;k<=i;k++){var u=spread(A,p,k),w=spread(A,p,k-1),x=price(A,p,k),y=price(A,p,k-1);if(u==null||w==null||x==null||y==null)return null;ds.push(u-w);dp.push(Math.log(x/y))}
+  var vs=Math.max(sdv(ds),0.005),vp=Math.max(sdv(dp),1e-5);
+  var zL=(s-sL)/(vs*Math.sqrt(T.L)),zS=(s-sS)/(vs*Math.sqrt(T.S)),zP=Math.log(px/pL)/(vp*Math.sqrt(T.L));
+  var R=regime(A,i,T),rs=regimeScore(A,a,i,R)-regimeScore(A,b,i,R),gap=zL-zP;
+  var th=0.5,f=function(z){return Math.abs(z)>=th?sgn(z):0};
+  var ch={path:R.off?0:f(zL),fresh:R.off?0:f(zS),room:R.off?0:f(gap),mood:f(rs)*(R.off?2:1)}; // w ucieczce od ryzyka liczy się tylko nastrój, więc waży podwójnie
+  if(macro&&macro[a]!=null&&macro[b]!=null)ch.data=R.off?0:(Math.abs(macro[a]-macro[b])>=1?sgn(macro[a]-macro[b]):0);
+  if(sup&&(sup[a]!=null||sup[b]!=null)){var q=(sup[a]||0)-(sup[b]||0);ch.sup=R.off||Math.abs(q)<0.25?0:sgn(q)}
+  var keys=Object.keys(ch),sum=0;keys.forEach(function(q){sum+=ch[q]});
+  var dir=sgn(sum),agree=keys.filter(function(q){return sgn(ch[q])===dir&&dir!==0}).length,against=keys.filter(function(q){return sgn(ch[q])===-dir&&dir!==0}).length;
+  return {pair:p,dir:dir,sum:sum,agree:agree,against:against,n:R.off?1:keys.length,checks:ch,zL:zL,zS:zS,zP:zP,spread:s,dL:s-sL,dS:s-sS,price:px,vol:vp,regime:R};
+}
+
+var YR={"2017":[135,290],"2018":[321,618],"2019":[271,556],"2020":[383,841],"2021":[369,792],"2022":[523,1093],"2023":[389,777],"2024":[357,712],"2025":[360,744],"2026":[407,747]},ONLINE=true,SNAP=null,CHK={"path":[2959,5998],"fresh":[3037,6136],"mood":[4601,9466],"room":[3416,6504]},SNAPCAL=null;
+// ===== KALENDARZ: tygodniowy eksport ForexFactory + wyniki wpisane ręcznie + reakcja 2Y =====
+var FFURL='https://nfs.faireconomy.media/ff_calendar_thisweek.json',CKEY='dywergencja-kalendarz-1',MKEY='dywergencja-moje-1';
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function evId(e){return e.country+'|'+e.title+'|'+e.date.slice(0,16)}
+function calMerge(store,list){var n=0;list.forEach(function(e){if(!e||typeof e.title!=='string'||typeof e.date!=='string'||isNaN(new Date(e.date))||CCY.indexOf(e.country)<0)return;if(['High','Medium','Low'].indexOf(e.impact)<0)return;var k=evId(e),o=store[k]||{};store[k]={title:e.title.slice(0,120),country:e.country,date:e.date,impact:e.impact,forecast:String(e.forecast||'').slice(0,20),previous:String(e.previous||'').slice(0,20),actual:o.actual||''};n++});
+  var lim=Date.now()-150*864e5;Object.keys(store).forEach(function(k){if(+new Date(store[k].date)<lim)delete store[k]});return n}
+function parseV(s){var m=String(s||'').replace(',','.').replace('−','-').match(/^[<>]?\s*(-?\d+(?:\.\d+)?)\s*([KMBT%]?)/i);if(!m)return null;return +m[1]*({K:1e3,M:1e6,B:1e9,T:1e12}[(m[2]||'').toUpperCase()]||1)}
+// ----- automatyczne terminy i wyniki: biquote.io; konsensus rynku: ForexFactory -----
+var CC={US:'USD',EU:'EUR',DE:'EUR',GB:'GBP',JP:'JPY',CH:'CHF',CA:'CAD',AU:'AUD',NZ:'NZD'},SKIP=/CFTC|Auction|\bEIA\b|Rig Count|Holiday|Boxing|n\.s\.a\./i;
+function canon(title,cc){var s=title.toLowerCase().replace(/\bmom\b/g,'m/m').replace(/\byoy\b/g,'y/y').replace(/\bqoq\b/g,'q/q'),p=/m\/m/.test(s)?':m':/y\/y/.test(s)?':y':/q\/q/.test(s)?':q':'',x='';
+  var m=s.match(/^(german|french|italian|spanish)\b/);if(m){x=m[1].slice(0,2)+'-';s=s.replace(m[0],'')}else if(cc==='DE')x='ge-';
+  var T=[[/\badp\b/,'adp',0],[/continuing|4-week/,'x1',1],[/non-?farm/,'nfp',0],[/(initial jobless|unemployment) claims/,'claims',0],[/claimant count change/,'claimant',0],[/unemployment rate/,'urate',0],[/(full|part)-time/,'x2',1],[/employment change/,'emp',0],[/hourly earnings/,'ahe',1],[/average earnings|earnings index/,'aei',0],[/expectations|sentiment/,'x3:'+s.trim(),0],[/speech|speaks|conference/,'x4:'+s.trim(),0],[/trimmed/,'trim',1],[/(median|common)/,'x5:'+s.trim(),0],[/core pce/,'corepce',1],[/\bpce\b/,'pce',1],[/tokyo/,/food and energy/.test(s)?'x9:tokyo':/core|excl/.test(s)?'tokyocore':'tokyo',1],[cc==='JP'&&/excl.*food and energy/,'x9:jp',1],[/(core|excl).*(cpi|inflation rate)|(cpi|inflation rate).*(core|excl)/,'corecpi',1],[/\bcpi\b|inflation rate/,'cpi',1],[/gdp (sales|price|deflator|expend|annual)|gdp ratio|deflator/,'x6:'+s.trim(),0],[/\bgdp\b/,'gdp',1],[/core retail/,'corers',1],[/retail sales/,'rs',1],[/ism (non-manufacturing|services) pmi/,'isms',0],[/ism manufacturing pmi/,'ismm',0],[/(prices|composite|construction)/,'x7:'+s.trim(),0],[/services pmi/,'pmis',0],[/manufacturing pmi/,'pmim',0],[/core ppi|ppi.*excl/,'coreppi',1],[/\bppi\b/,'ppi',1],[/deposit facility/,'ratedep',0],[/interest rate decision|cash rate|bank rate|funds rate|policy rate|refinancing rate|overnight rate/,'rate',0],[/chicago/,'chicago',0],[/goods trade balance/,'goods',0],[/trade balance$/,'trade',0],[/wholesale inventories/,'whinv',1],[/industrial production/,/ahead/.test(s)?'x8:'+s.trim():'ip',1],[/kof/,'kof',0],[/consumer confidence/,'cc',0],[/durable goods/,/core|excl/.test(s)?'coredur':'dur',1],[/jolts/,'jolts',0]];
+  for(var i=0;i<T.length;i++)if(T[i][0]&&T[i][0].test(s))return x+T[i][1]+(T[i][2]?p:'');return x+s.replace(/\b(prelim|flash|final|advance|revised|estimate)\b/g,'').replace(/[^a-z0-9\/]+/g,' ').trim()}
+// inflacja, rynek pracy i decyzje o stopach: to one ruszają banki centralne
+var KEY1=/^(cpi|corecpi|trim|corepce|urate|nfp|emp|claimant|ahe|aei|rate|tokyocore)(:|$)/,KEY2=/^(ge-)?(gdp|rs|corers|ismm|isms|pmim|pmis|ppi|coreppi|claims|adp|jolts|cpi|corecpi|urate|ratedep|pce|cc)(:|$)/;
+var PLN={cpi:'Inflacja CPI',corecpi:'Inflacja bazowa CPI',trim:'Inflacja CPI, średnia ucięta',corepce:'Inflacja bazowa PCE',tokyocore:'Inflacja bazowa w Tokio',urate:'Stopa bezrobocia',nfp:'Zatrudnienie poza rolnictwem (NFP)',emp:'Zmiana zatrudnienia',claimant:'Nowi bezrobotni na zasiłku',ahe:'Płace godzinowe',aei:'Wzrost płac',rate:'Decyzja o stopach',ratedep:'Stopa depozytowa EBC',gdp:'PKB',rs:'Sprzedaż detaliczna',corers:'Sprzedaż detaliczna bez aut',ismm:'ISM dla przemysłu',isms:'ISM dla usług',pmim:'PMI dla przemysłu',pmis:'PMI dla usług',ppi:'Inflacja PPI',claims:'Wnioski o zasiłek',adp:'Zatrudnienie ADP',jolts:'Wolne etaty JOLTS',cc:'Zaufanie konsumentów'};
+function plName(cn,title){var ge=/^ge-/.test(cn),q=cn.replace(/^ge-/,'').split(':'),n=PLN[q[0]];return n?(ge?'Niemcy: ':'')+n+(q[1]?{m:' m/m',y:' r/r',q:' kw/kw'}[q[1]]:''):title}
+var MUL={thousands:1e3,millions:1e6,billions:1e9,trillions:1e12},SUF={thousands:'K',millions:'M',billions:'B',trillions:'T'};
+function bqTxt(v,e){return v==null?'':String(+(+v).toFixed(2)).replace('.',',').replace('-','−')+(SUF[e.multiplier]||'')+(e.unit==='percent'?'%':'')}
+async function fetchCal(){
+  var D=864e5,t0=Date.now()-21*D,out={},ask=async function(a,b){var u='https://biquote.io/api/calendar?from='+new Date(a).toISOString().slice(0,19)+'Z&to='+new Date(b).toISOString().slice(0,19)+'Z&countries=US,EU,DE,GB,JP,CH,CA,AU,NZ',j=JSON.parse(await get(u));if(!Array.isArray(j))throw new Error('kalendarz');
+    if(j.length>=200&&b-a>D/2){var m=(a+b)/2;await Promise.all([ask(a,m),ask(m,b)]);return}j.forEach(function(e){out[e.id!=null?e.id:e.eventId+e.time]=e})},q=[];
+  for(var i=0;i<9;i++)q.push(ask(t0+i*4*D,t0+(i+1)*4*D));await Promise.all(q);return Object.keys(out).map(function(x){return out[x]})}
+function dec(s){var m=String(s).match(/\.(\d+)/);return m?m[1].length:0}
+// łączy wydarzenia z wynikami (biquote) z konsensusem (ForexFactory) po walucie, godzinie i rodzaju publikacji
+function calRows(bq,ff){
+  var F={},used={},rows=[],seen={};Object.keys(ff).forEach(function(k){var e=ff[k],id=e.country+'|'+canon(e.title,e.country);(F[id]=F[id]||[]).push({k:k,e:e,t:+new Date(e.date)})});
+  (bq||[]).forEach(function(e){if(!e||typeof e.name!=='string'||!CC[e.countryCode]||e.type==='holiday'||SKIP.test(e.name))return;var t=+new Date(e.time);if(isNaN(t))return;
+    var cur=CC[e.countryCode],cn=canon(e.name,e.countryCode),dk=e.countryCode+cn+Math.floor(t/432e5);if(seen[dk])return;seen[dk]=1;if(/^(cpi|corecpi)/.test(cn)&&e.unit!=='percent')return;
+    var tol=e.timeMode==='exact'?3e6:432e5,h=(F[cur+'|'+cn]||[]).filter(function(x){return Math.abs(x.t-t)<=tol})[0],mu=MUL[e.multiplier]||1,num2=function(v){return typeof v==='number'&&isFinite(v)?v*mu:null},act=num2(e.actual),prev=num2(e.previous),rv=num2(e.revisedPrevious),con=null,cs='';
+    if(h){used[h.k]=1;var fp=parseV(h.e.previous),near=function(v){return v==null||fp==null||Math.abs(v-fp)<=Math.max(.35*mu,Math.abs(fp)*.25)};if(h.e.forecast&&(near(prev)||near(rv))){con=parseV(h.e.forecast);cs=h.e.forecast}}
+    rows.push({t:t,cur:cur,cc:e.countryCode,cn:cn,name:plName(cn,e.name),raw:e.name,tier:KEY1.test(cn)&&!(/^trim/.test(cn)&&!/AU|CA/.test(e.countryCode))?1:KEY2.test(cn)?2:3,prev:bqTxt(e.revisedPrevious!=null?e.revisedPrevious:e.previous,e),con:con,conTxt:cs,mod:bqTxt(e.forecast,e),act:act,actTxt:bqTxt(e.actual,e),ffk:h?h.k:null,date:e.time})});
+  Object.keys(ff).forEach(function(k){if(used[k])return;var e=ff[k],cn=canon(e.title,e.country);if((bq||[]).length&&/^x4/.test(cn)&&e.impact==='Low')return;rows.push({t:+new Date(e.date),cur:e.country,cc:e.country==='EUR'?'EU':'',cn:cn,name:plName(cn,e.title),raw:e.title,tier:KEY1.test(cn)?1:e.impact==='High'?1:KEY2.test(cn)||e.impact==='Medium'?2:3,prev:e.previous,con:parseV(e.forecast),conTxt:e.forecast,mod:'',act:null,actTxt:'',ffk:k,date:e.date})});
+  rows.forEach(function(r){var m=r.ffk&&ff[r.ffk].actual;if(r.act==null&&m){r.act=parseV(m);r.actTxt=m;r.man=true}
+    r.s=null;if(r.act!=null&&r.con!=null){var u=/K/i.test(r.conTxt)?1e3:/M/i.test(r.conTxt)?1e6:/B/i.test(r.conTxt)?1e9:1,p=Math.pow(10,dec(r.conTxt)),d=sgn(Math.round(r.act/u*p+1e-9)-Math.round(r.con/u*p));r.s=/^(ge-)?(urate|claims|claimant)$/.test(r.cn)?-d:d}});
+  return rows.sort(function(a,b){return a.t-b.t})}
+// średnie zaskoczenie z kluczowych publikacji z 14 dni, od -1 do +1
+function supScores(rows){var o={},n={},t=Date.now();rows.forEach(function(r){if(r.s==null||r.tier!==1||r.t>t||r.t<t-14*864e5)return;o[r.cur]=(o[r.cur]||0)+r.s;n[r.cur]=(n[r.cur]||0)+1});Object.keys(o).forEach(function(c){o[c]=+(o[c]/n[c]).toFixed(2)});return {v:o,n:n}}
+function ffFresh(ff){var d=new Date(),s=new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay()).getTime();return Object.keys(ff).some(function(k){var t=+new Date(ff[k].date);return t>=s&&t<s+7*864e5})}
+// plik kalendarz.js zapisuje program startowy; treść jest w base64, więc nic z internetu nie wykonuje się jako kod
+function ffLauncher(){try{if(!window.FFB64)return null;var j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(window.FFB64),function(x){return x.charCodeAt(0)})));return Array.isArray(j)?j:null}catch(e){return null}}
+var TZC={USD:'America/New_York',EUR:'Europe/Berlin',GBP:'Europe/London',JPY:'Asia/Tokyo',CHF:'Europe/Zurich',CAD:'America/Toronto',AUD:'Australia/Sydney',NZD:'Pacific/Auckland'};
+// zmiana 2Y w dniu publikacji na tle typowej dziennej zmiany z 60 sesji
+function react(A,e){var c=e.cur,d=new Intl.DateTimeFormat('en-CA',{timeZone:TZC[c],year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(e.date)),i=at(A,d),v=A[Y2[c]];
+  if(+new Date(e.date)>Date.now()||i<62||v[i]==null||v[i-1]==null)return null;var ds=[];for(var k=i-60;k<i;k++)ds.push(v[k]-v[k-1]);var s=Math.max(sdv(ds),.005),m=v[i]-v[i-1];return {bp:m*100,z:m/s}}
+// ===== WŁASNE PROGNOZY =====
+function mineVerify(l,A){var t=ny(),n=A.dates.length-1,closed=A.dates[n]===t.d&&t.h<17?n-1:n,ch=false;l.forEach(function(r){var i=at(A,r.d);if(i<0)return;[5,10].forEach(function(h){if(r['z'+h]!=null||i+h>closed)return;var x=price(A,r.p,i+h);if(x!=null){r['z'+h]=+(r.dir*Math.log(x/r.px)/(r.vol*Math.sqrt(h))).toFixed(2);ch=true}})});return ch}
+function mineAdd(l,A,row,dir,why,kill){var d=A.dates[A.dates.length-1],old=l.findIndex(function(r){return r.d===d&&r.p===row.pair});if(old>=0)l.splice(old,1);l.push({d:d,p:row.pair,dir:dir,sum:null,mdir:row.dir,px:+row.price.toFixed(5),vol:+row.vol.toFixed(6),why:why.slice(0,400),kill:kill.slice(0,200),z5:null,z10:null})}
+
+// ===== WERSJA ONLINE: kalendarz ForexFactory zaszyfrowany hasłem (PBKDF2 + AES-GCM) =====
+var B64={e:function(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)},d:function(t){return Uint8Array.from(atob(t),function(x){return x.charCodeAt(0)})}};
+async function keyOf(pw,salt){var b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:310000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(o,pw){var s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},await keyOf(pw,s),new TextEncoder().encode(JSON.stringify(o)));return {v:1,t:new Date().toISOString(),s:B64.e(s),iv:B64.e(iv),c:B64.e(new Uint8Array(c))}}
+async function unseal(x,pw){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:B64.d(x.iv)},await keyOf(pw,B64.d(x.s)),B64.d(x.c))))}
+
+// ===== DANE NA ŻYWO =====
+var SYMS=['US2Y','DE2Y-DE','GB2Y-GB','JP2Y-JP','CH2Y-CH','CA2Y-CA','AU2Y-AU','NZ1Y-NZ','NZ5Y-NZ','US10Y','.VIX','.SPX','EUR=','GBP=','AUD=','NZD=','JPY=','CHF=','CAD='];
+var TARGET={USD:2,EUR:2,GBP:2,JPY:2,CHF:1,CAD:2,AUD:2.5,NZD:2};
+function num(x){var v=parseFloat(String(x).replace(/[,%]/g,''));return isFinite(v)?v:null}
+function get(u){var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);return fetch(u,{signal:c.signal,credentials:'omit'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).finally(function(){clearTimeout(t)})}
+function bars(s,k){return get('https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol='+encodeURIComponent(s)).then(function(t){var o={},b=JSON.parse(t).barData.priceBars;if(b.length<100)throw new Error(s);b.forEach(function(x){var d=x.tradeTime,v=+x.close;if(isFinite(v))o[d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8)]=v});return o}).catch(function(e){if(k<2)return new Promise(function(r){setTimeout(r,900)}).then(function(){return bars(s,k+1)});throw e})}
+async function fetchHist(){
+  var all=await Promise.all(SYMS.map(function(s){return bars(s,0)})),H={};SYMS.forEach(function(s,i){H[s]=all[i]});
+  // źródło potrafi zgubić pojedynczy dzień, więc oś dat to suma sesji z trzech serii USA
+  var U={};['US2Y','US10Y','.SPX'].forEach(function(s){Object.keys(H[s]).forEach(function(x){U[x]=1})});
+  var dates=Object.keys(U).sort(),A={dates:dates,last:{}};
+  SYMS.forEach(function(s){var ks=Object.keys(H[s]).sort(),j=0,last=null;A.last[s]=ks[ks.length-1];A[s]=dates.map(function(d){while(j<ks.length&&ks[j]<=d){last=H[s][ks[j]];j++}return last})});
+  A['NZ2Y-NZ']=A['NZ1Y-NZ'].map(function(x,i){var y=A['NZ5Y-NZ'][i];return x==null||y==null?null:+(0.75*x+0.25*y).toFixed(4)});
+  delete A['NZ1Y-NZ'];delete A['NZ5Y-NZ'];return clean(A);
+}
+async function fetchLive(){
+  var q=JSON.parse(await get('https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols='+encodeURIComponent(SYMS.join('|'))+'&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json')).FormattedQuoteResult.FormattedQuote,o={v:{},t:{}};
+  q.forEach(function(x){var v=num(x.last);if(v!=null){o.v[x.symbol]=v;o.t[x.symbol]=String(x.last_time)}});
+  if(o.v['NZ1Y-NZ']!=null&&o.v['NZ5Y-NZ']!=null)o.v['NZ2Y-NZ']=+(0.75*o.v['NZ1Y-NZ']+0.25*o.v['NZ5Y-NZ']).toFixed(4);
+  return o;
+}
+// historia + dzisiejszy, jeszcze niezamknięty dzień
+function merge(H,L){
+  var A={last:H.last};Object.keys(H).forEach(function(k){if(Array.isArray(H[k]))A[k]=H[k].slice()});if(!L)return A;
+  var d=L.t.US2Y.slice(0,10),n=A.dates.length;if(!/^\d{4}-\d\d-\d\d$/.test(d)||d<A.dates[n-1])return A;
+  var add=d>A.dates[n-1];if(add)A.dates.push(d);
+  Object.keys(A).forEach(function(k){if(k==='dates'||!Array.isArray(A[k]))return;var x=L.v[k];if(x==null)x=A[k][n-1];if(add)A[k].push(x);else A[k][n-1]=x});
+  A.liveDay=d;A.liveTime=L.t['EUR=']||L.t.US2Y;return A;
+}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+async function fetchMacro(){
+  var base='https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,',tail='?lastNObservations=4&format=csv';
+  var src=[['cpi','DSD_PRICES@DF_PRICES_ALL,1.0/USA+GBR+CAN+AUS.M.N.CPI.PA._T.N.GY'],['cpi','DSD_PRICES@DF_PRICES_ALL,1.0/NZL.Q.N.CPI.PA._T.N.GY'],['cpi','DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/JPN+CHE+EA.M.N.CPI.PA._T.N.GY'],['une','DSD_LFS@DF_IALFS_UNE_M,1.0/USA+GBR+JPN+CAN+AUS+EA..PT_LF_SUB._Z.Y._T.Y_GE15..M'],['une','DSD_LFS@DF_IALFS_UNE_M,1.0/NZL+CHE..PT_LF_SUB._Z.Y._T.Y_GE15..Q']];
+  var AR={USA:'USD',EA:'EUR',GBR:'GBP',JPN:'JPY',CHE:'CHF',CAN:'CAD',AUS:'AUD',NZL:'NZD'},S={},out=[];
+  (await Promise.all(src.map(function(x){return get(base+x[1]+tail).catch(function(){return ''})}))).forEach(function(t,i){
+    if(!t)return;var L=t.trim().split(/\r?\n/),H=L[0].split(','),a=H.indexOf('REF_AREA'),p=H.indexOf('TIME_PERIOD'),v=H.indexOf('OBS_VALUE');
+    L.slice(1).forEach(function(l){var c=l.split(','),k=AR[c[a]];if(!k||c[v]==='')return;S[k]=S[k]||{cpi:[],une:[]};S[k][src[i][0]].push([c[p],+c[v]])})});
+  CCY.forEach(function(c){var s=S[c];if(!s||s.cpi.length<2||s.une.length<2)return;
+    [s.cpi,s.une].forEach(function(a){a.sort(function(x,y){return x[0]<y[0]?-1:1})});
+    var pick=function(a){var n=a[a.length-1],q=/Q/.test(n[0]),p=q?a[a.length-2]:a[0];return {now:n[1],per:n[0],prev:p[1]}},i=pick(s.cpi),u=pick(s.une);
+    out.push({c:c,cpi:i,une:u,target:TARGET[c],score:+(clamp(i.now-TARGET[c],-2,2)+clamp((i.now-i.prev)/0.3,-1,1)-2*clamp((u.now-u.prev)/0.3,-1,1)).toFixed(1)})});
+  if(out.length<4)throw new Error('OECD');return out;
+}
+// ===== DZIENNIK I SPRAWDZANIE =====
+var KEY='dywergencja-dziennik-1';
+function readLog(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+function writeLog(l){try{localStorage.setItem(KEY,JSON.stringify(l.slice(-9000)));return true}catch(e){return false}}
+function ny(){var p={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return {d:p.year+'-'+p.month+'-'+p.day,h:+p.hour}}
+function at(A,d){var i=A.dates.findIndex(function(x){return x>=d});return i>=0&&new Date(A.dates[i])-new Date(d)<=4*864e5?i:-1}
+function journal(A,score,sup){
+  var l=readLog(),n=A.dates.length-1,t=ny(),ch=false;
+  if(A.liveDay===t.d&&A.dates[n]===t.d&&!l.some(function(r){return r.d===t.d})){PAIRS.forEach(function(p){var r=analyze(A,p,n,DAILY,score,sup);if(r&&Math.abs(r.sum)>=2){l.push({d:t.d,p:p,dir:r.dir,sum:Math.abs(r.sum),px:+r.price.toFixed(5),vol:+r.vol.toFixed(6),z5:null,z10:null});ch=true}})}
+  var closed=A.dates[n]===t.d&&t.h<17?n-1:n;
+  l.forEach(function(r){var i=at(A,r.d);if(i<0)return;[5,10].forEach(function(h){if(r['z'+h]!=null||i+h>closed)return;var x=price(A,r.p,i+h);if(x!=null){r['z'+h]=+(r.dir*Math.log(x/r.px)/(r.vol*Math.sqrt(h))).toFixed(2);ch=true}})});
+  if(ch)writeLog(l);return l;
+}
+// wejście po kursie z NASTĘPNEJ sesji, żeby nie korzystać z danych, których w chwili decyzji nie było
+// daje te same wyniki co analyze(), ale na sumach narastających, więc kilkadziesiąt razy szybciej
+function replayAll(H){
+  var T=DAILY,n=H.dates.length,rep=[],K={path:[0,0],fresh:[0,0],room:[0,0],mood:[0,0]},RG=[],MS=[],i;
+  for(i=T.V+1;i<n;i++){RG[i]=regime(H,i,T);MS[i]={};CCY.forEach(function(c){MS[i][c]=regimeScore(H,c,i,RG[i])})}
+  var P=PAIRS.map(function(p){var s=new Float64Array(n),x=new Float64Array(n),px=new Float64Array(n),a=new Float64Array(n+1),b=new Float64Array(n+1),c=new Float64Array(n+1),d=new Float64Array(n+1),bad=new Int32Array(n+1),i;
+    for(i=0;i<n;i++){var u=spread(H,p,i),v=price(H,p,i),k=u==null||v==null;s[i]=k?NaN:u;px[i]=k?NaN:v;x[i]=k?NaN:Math.log(v);bad[i+1]=bad[i]+(k?1:0);var e=i?s[i]-s[i-1]:0,g=i?x[i]-x[i-1]:0;if(e!==e)e=0;if(g!==g)g=0;a[i+1]=a[i]+e;b[i+1]=b[i]+e*e;c[i+1]=c[i]+g;d[i+1]=d[i]+g*g}
+    return {p:p,a:p.slice(0,3),b:p.slice(3),s:s,x:x,px:px,A:a,B:b,C:c,D:d,bad:bad}});
+  var sd=function(S1,S2,i){var m=(S1[i+1]-S1[i+1-T.V])/T.V;return Math.sqrt(Math.max(0,(S2[i+1]-S2[i+1-T.V])/T.V-m*m))},f=function(z){return Math.abs(z)>=.5?sgn(z):0};
+  for(i=T.V+1;i<n;i++)for(var q=0;q<P.length;q++){var o=P[q];if(o.bad[i+1]-o.bad[i-T.V])continue;
+    var vs=Math.max(sd(o.A,o.B,i),.005),vp=Math.max(sd(o.C,o.D,i),1e-5),zL=(o.s[i]-o.s[i-T.L])/(vs*Math.sqrt(T.L)),zS=(o.s[i]-o.s[i-T.S])/(vs*Math.sqrt(T.S)),zP=(o.x[i]-o.x[i-T.L])/(vp*Math.sqrt(T.L)),off=RG[i].off,ch={path:off?0:f(zL),fresh:off?0:f(zS),room:off?0:f(zL-zP),mood:f(MS[i][o.a]-MS[i][o.b])*(off?2:1)},sum=ch.path+ch.fresh+ch.room+ch.mood;
+    if(i+6<n){var m=o.x[i+6]-o.x[i+1];for(var k in K){var w=sgn(ch[k]);if(w){K[k][1]++;if(w*m>0)K[k][0]++}}}
+    if(Math.abs(sum)<2)continue;var dir=sgn(sum),z=function(h){return i+1+h<n?dir*(o.x[i+1+h]-o.x[i+1])/(vp*Math.sqrt(h)):null};rep.push({d:H.dates[i],p:o.p,dir:dir,sum:Math.abs(sum),px:o.px[i],z5:z(5),z10:z(10)})}
+  return {rep:rep,chk:K}}
+function hits(rows,h){var a=rows.filter(function(r){return r['z'+h]!=null}),D={};a.forEach(function(r){D[r.d]=1});var w=a.filter(function(r){return r['z'+h]>0}).length;return {n:a.length,w:w,p:a.length?100*w/a.length:null,k:Math.ceil(Object.keys(D).length/h)}}
+
+// ===== INTERFEJS =====
+var S={H:null,A:null,L:null,macro:SNAP?SNAP.macro:[],rows:[],rep:[],log:[],online:false,err:'',view:'pulpit',pair:null,tab:'rep',cal:load(CKEY,{}),mine:load(MKEY,[]),low:false,draft:{}};if(SNAPCAL)calMerge(S.cal,SNAPCAL);S.enc=null;S.pwBad=false;S.bq=[];S.ev=[];S.calErr='';(function(){var l=ffLauncher();if(l&&calMerge(S.cal,l))save(CKEY,S.cal)})();
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function f(x,d,s){if(x==null||!isFinite(x))return '–';var z=+(+x).toFixed(d)===0;return (z?'':x<0?'−':s?'+':'')+Math.abs(x).toFixed(d).replace('.',',')}
+function px(p,x){return f(x,/JPY/.test(p)?2:4)}function nice(p){return p.slice(0,3)+'/'+p.slice(3)}
+function cl(d){return d>0?'up':d<0?'dn':'mut'}function ar(d){return d>0?'▲':d<0?'▼':'•'}function wd(d){return d>0?'▲ wzrost':d<0?'▼ spadek':'brak przewagi'}
+var MON=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];function dt(d,y){return +d.slice(8)+' '+MON[+d.slice(5,7)-1]+(y?' '+d.slice(0,4):'')}
+var RN={1:['Rentowności USA rosną szybko','Rynek wycenia agresywny Fed. Sprzyja to dolarowi wobec walut o niskich stopach.'],2:['Rentowności USA rosną powoli','Dobre warunki do grania różnic między bankami centralnymi. Sprzyja to walutom o wyższych stopach.'],3:['Rentowności USA spadają powoli','Łagodne luzowanie. Sprzyja to AUD, NZD i CAD wobec dolara.'],4:['Rentowności USA spadają szybko','Rynek szuka schronienia. Sprzyja to JPY i CHF wobec AUD i NZD.']};
+var CN={path:'Tempo stóp, 20 sesji',fresh:'Świeży ruch, 5 sesji',room:'Czy to już w cenie',mood:'Nastrój i US10Y',data:'Inflacja i praca',sup:'Zaskoczenia w danych'};
+function regT(R){return R.off?['Ucieczka od ryzyka','Stopy schodzą na drugi plan. Liczą się bezpieczne waluty: JPY, CHF, potem USD.']:RN[R.id]}
+
+// --- wykresy
+var tip;function showTip(e,t){tip.textContent=t;tip.style.opacity=1;var w=tip.offsetWidth,x=e.clientX+14;if(x+w>innerWidth-8)x=e.clientX-w-14;tip.style.left=Math.max(6,x)+'px';tip.style.top=Math.max(6,e.clientY-tip.offsetHeight-12)+'px'}function hideTip(){tip.style.opacity=0}
+function ticks(a,b,n){var r=(b-a)||1,s=Math.pow(10,Math.floor(Math.log10(r/n))),m=r/n/s;s*=m>5?10:m>2?5:m>1?2:1;var o=[];for(var x=Math.ceil(a/s)*s;x<=b+1e-9;x+=s)o.push(+x.toFixed(8));return o}
+/* o: {v,d,h,fmt,color,ref,cone:{vol,dir,n},marks:[{i,dir,z}],extra,area} */
+function line(el,o){
+  var W=Math.max(200,el.clientWidth),h=o.h||200,mini=o.mini,L=mini?2:4,R=mini?2:54,T=10,B=mini?4:24,v=o.v,n=v.length,fut=o.cone?o.cone.n:0,all=v.filter(function(x){return x!=null}),last=v[n-1];
+  if(o.cone){var k=o.cone.vol*Math.sqrt(fut);all=all.concat([last*Math.exp(k),last*Math.exp(-k)])}if(o.ref!=null)all.push(o.ref);
+  var mn=Math.min.apply(0,all),mx=Math.max.apply(0,all),pad=(mx-mn)*.06||Math.abs(mx)*.01||1;mn-=pad;mx+=pad;if(o.marks)mn-=(mx-mn)*.1;
+  var x=function(i){return L+i/(n-1+fut)*(W-L-R)},y=function(z){return T+(mx-z)/(mx-mn)*(h-T-B)},s='',P='';
+  if(!mini)ticks(mn,mx,4).forEach(function(t){if(y(t)>h-B+1||y(t)<T-2)return;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--line)"/><text x="'+(W-R+8)+'" y="'+(y(t)+4)+'">'+o.fmt(t)+'</text>'});
+  if(!mini){var lm='',lx=-99;o.d.forEach(function(d,i){var m=d.slice(0,7);if(i&&m!==lm&&x(i)-lx>58&&x(i)<W-R-20){s+='<text x="'+x(i)+'" y="'+(h-6)+'">'+MON[+d.slice(5,7)-1]+(d.slice(5,7)==='01'?' '+d.slice(0,4):'')+'</text>';lx=x(i)}lm=m})}
+  if(o.ref!=null)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(o.ref)+'" y2="'+y(o.ref)+'" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/>';
+  if(o.cone){var up=[],dn=[],c0=o.cone;for(var j=0;j<=fut;j+=.5){var q=c0.vol*Math.sqrt(j);up.push(x(n-1+j).toFixed(1)+' '+y(last*Math.exp(q)).toFixed(1));dn.unshift(x(n-1+j).toFixed(1)+' '+y(last*Math.exp(-q)).toFixed(1))}
+    var mid=x(n-1+fut).toFixed(1)+' '+y(last).toFixed(1),st=x(n-1).toFixed(1)+' '+y(last).toFixed(1);
+    s+='<path d="M'+up.join('L')+'L'+mid+'L'+st+'Z" fill="'+(c0.dir>0?'var(--up)':'var(--zero)')+'" opacity="'+(c0.dir>0?.4:.22)+'"/><path d="M'+st+'L'+mid+'L'+dn.join('L')+'Z" fill="'+(c0.dir<0?'var(--dn)':'var(--zero)')+'" opacity="'+(c0.dir<0?.4:.22)+'"/><line x1="'+x(n-1)+'" x2="'+x(n-1)+'" y1="'+T+'" y2="'+(h-B)+'" stroke="var(--mut)" stroke-dasharray="2 4"/>';
+    if(!mini&&x(n-1+fut)-x(n-1)>48)s+='<text x="'+(x(n-1)+5)+'" y="'+(T+8)+'">10 sesji</text>'}
+  v.forEach(function(z,i){if(z==null)return;P+=(P?'L':'M')+x(i).toFixed(1)+' '+y(z).toFixed(1)});
+  if(o.area)s+='<path d="'+P+'L'+x(n-1)+' '+(h-B)+'L'+x(0)+' '+(h-B)+'Z" fill="'+(o.color||'var(--acc)')+'" opacity=".12"/>';
+  s+='<path d="'+P+'" fill="none" stroke="'+(o.color||'var(--acc)')+'" stroke-width="2" stroke-linejoin="round"/>';
+  if(o.marks)o.marks.forEach(function(m){var X=x(m.i),Y=h-B-7,u=m.dir>0;s+='<path d="M'+(X-4)+' '+(Y+(u?4:-4))+'h8l-4 '+(u?-8:8)+'z" fill="'+(m.z==null?'var(--zero)':m.z>0?'var(--up)':'none')+'" stroke="'+(m.z==null?'var(--zero)':m.z>0?'var(--up)':'var(--dn)')+'" stroke-width="1.3"/>'});
+  s+='<circle cx="'+x(n-1)+'" cy="'+y(last)+'" r="4" fill="'+(o.color||'var(--acc)')+'" stroke="var(--card)" stroke-width="2"/><g class="cur" visibility="hidden"><line y1="'+T+'" y2="'+(h-B)+'" stroke="var(--mut)"/><circle r="4.5" fill="'+(o.color||'var(--acc)')+'" stroke="var(--card)" stroke-width="2"/></g>';
+  el.innerHTML='<svg class="ch" width="'+W+'" height="'+h+'" viewBox="0 0 '+W+' '+h+'" role="img" aria-label="'+esc(o.label||'')+'">'+s+'</svg>';if(mini)return;
+  var g=el.firstChild,c=g.querySelector('.cur');g.onpointermove=function(e){var b=g.getBoundingClientRect(),i=Math.round((e.clientX-b.left-L)/(W-L-R)*(n-1+fut));if(i>=n&&o.cone){c.setAttribute('visibility','hidden');var q=o.cone.vol*Math.sqrt(i-n+1);return showTip(e,'za '+(i-n+1)+' sesji, typowy zakres\n'+o.fmt(last*Math.exp(-q))+' – '+o.fmt(last*Math.exp(q)))}i=Math.max(0,Math.min(n-1,i));if(v[i]==null)return hideTip();c.setAttribute('visibility','visible');c.children[0].setAttribute('x1',x(i));c.children[0].setAttribute('x2',x(i));c.children[1].setAttribute('cx',x(i));c.children[1].setAttribute('cy',y(v[i]));var mk=(o.marks||[]).filter(function(m){return m.i===i})[0];showTip(e,dt(o.d[i],1)+'\n'+o.fmt(v[i])+(mk?'\nPrognoza: '+wd(mk.dir)+(mk.z==null?', czeka na wynik':mk.z>0?', trafiona po 5 sesjach':', chybiona po 5 sesjach'):'')+(o.extra?'\n'+o.extra(i):''))};
+  g.onpointerleave=function(){c.setAttribute('visibility','hidden');hideTip()}
+}
+// słupki poziome od wartości bazowej
+function hbars(el,o){var W=Math.max(200,el.clientWidth),rh=o.rh||30,h=o.rows.length*rh+4,L=o.lw||48,R=52,b=o.base||0,m=Math.max.apply(0,o.rows.map(function(r){return Math.abs(r.v-b)}))||1,mid=o.side?L:L+(W-L-R)/2+0,k=(o.side?(W-L-R):(W-L-R)/2-6)/m,s='<line x1="'+mid+'" x2="'+mid+'" y1="0" y2="'+h+'" stroke="var(--zero)"/>';
+  o.rows.forEach(function(r,i){var y=i*rh+rh*.2,bh=rh*.6,w=Math.max(1.5,Math.abs(r.v-b)*k),p=r.v>=b,X=p?mid:mid-w;s+='<g class="b" data-i="'+i+'"><rect x="0" y="'+i*rh+'" width="'+W+'" height="'+rh+'" fill="transparent"/><text class="v" x="0" y="'+(y+bh/2+4)+'">'+esc(r.n)+'</text><rect x="'+X+'" y="'+y+'" width="'+w+'" height="'+bh+'" rx="3" fill="'+(o.color?o.color(r):p?'var(--up)':'var(--dn)')+'"/><text x="'+(p?X+w+6:X-6)+'" y="'+(y+bh/2+4)+'" text-anchor="'+(p?'start':'end')+'">'+o.fmt(r.v)+'</text></g>'});
+  el.innerHTML='<svg class="ch" width="'+W+'" height="'+h+'" role="img" aria-label="'+esc(o.label||'')+'">'+s+'</svg>';el.querySelectorAll('.b').forEach(function(g){var r=o.rows[+g.dataset.i];g.onpointermove=function(e){showTip(e,r.t)};g.onpointerleave=hideTip;if(o.click){g.style.cursor='pointer';g.onclick=function(){hideTip();o.click(r)}}})}
+function cols(el,o){var W=Math.max(200,el.clientWidth),h=o.h||210,T=18,B=24,n=o.rows.length,mx=o.max||Math.max.apply(0,o.rows.map(function(r){return r.v}))||1,mn=o.min||0,bw=(W-(o.ref!=null?36:0))/n,y=function(v){return T+(mx-v)/(mx-mn)*(h-T-B)},s='';
+  o.rows.forEach(function(r,i){var Y=y(r.v);s+='<g class="b" data-i="'+i+'"><rect x="'+i*bw+'" y="0" width="'+bw+'" height="'+h+'" fill="transparent"/><rect x="'+(i*bw+bw*.14)+'" y="'+Y+'" width="'+bw*.72+'" height="'+Math.max(0,h-B-Y)+'" rx="3" fill="'+(r.c||'var(--acc)')+'"/>'+(r.l?'<text class="v" text-anchor="middle" x="'+(i+.5)*bw+'" y="'+(h-B-9)+'" style="fill:#0b0f14">'+r.l+'</text>':'')+(r.n?'<text text-anchor="middle" x="'+(i+.5)*bw+'" y="'+(h-6)+'">'+esc(r.n)+'</text>':'')+'</g>'});
+  s+='<line x1="0" x2="'+n*bw+'" y1="'+(h-B)+'" y2="'+(h-B)+'" stroke="var(--zero)"/>';if(o.ref!=null)s+='<line x1="0" x2="'+n*bw+'" y1="'+y(o.ref)+'" y2="'+y(o.ref)+'" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".7"/><text x="'+(n*bw+4)+'" y="'+(y(o.ref)+4)+'">'+o.refl+'</text>';if(o.zero!=null)s+='<line x1="'+o.zero*bw+'" x2="'+o.zero*bw+'" y1="4" y2="'+(h-B)+'" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".7"/>';
+  el.innerHTML='<svg class="ch" width="'+W+'" height="'+h+'" role="img" aria-label="'+esc(o.label||'')+'">'+s+'</svg>';el.querySelectorAll('.b').forEach(function(g){var r=o.rows[+g.dataset.i];g.onpointermove=function(e){showTip(e,r.t)};g.onpointerleave=hideTip})}
+
+// --- dane widoków
+function tail(a){return a.slice(innerWidth<720?-70:-130)}function n1(){return S.A.dates.length-1}
+function serP(p){return tail(S.A.dates).map(function(d,i,a){return price(S.A,p,S.A.dates.length-a.length+i)})}function serS(p){return tail(S.A.dates).map(function(d,i,a){return spread(S.A,p,S.A.dates.length-a.length+i)})}
+function strength(){var o={};CCY.forEach(function(c){o[c]=0});S.rows.forEach(function(r){o[r.pair.slice(0,3)]+=r.sum/7;o[r.pair.slice(3)]-=r.sum/7});return CCY.map(function(c){return {n:c,v:o[c],t:c+': średnia przewaga '+f(o[c],1,1)+' testu w 7 parach'}}).sort(function(a,b){return b.v-a.v})}
+function dots(r){return '<span class="dots" title="'+r.agree+' z '+r.n+' testów zgodnych">'+Object.keys(r.checks).map(function(k){var c=r.checks[k];return '<i class="'+(c>0?'u':c<0?'d':'')+'"></i>'}).join('')+'</span>'}
+function sorted(){return S.rows.slice().sort(function(a,b){return Math.abs(b.sum)-Math.abs(a.sum)||Math.abs(b.zL)-Math.abs(a.zL)})}
+function go(v,p){if(p)S.pair=p;S.view=v;draw();scrollTo(0,0)}
+
+function vPulpit(m){var R=regime(S.A,n1()),t=regT(R),sig=sorted().filter(function(r){return Math.abs(r.sum)>=2}),top=sig.slice(0,3),r5=hits(S.rep,5);
+  m.innerHTML='<h1>Pulpit</h1><p class="lead">'+(sig.length?'Dziś '+sig.length+' z 28 par ma przewagę co najmniej 2 testów.':'Dziś żadna para nie ma wyraźnej przewagi. Autor strategii radzi wtedy nie wymuszać pozycji.')+'</p><div class="grid">'+
+  '<section class="card c12 hero"><div><h2>'+t[0]+'</h2><p>'+t[1]+'</p><div class="big">'+f(S.A.US10Y[n1()],2)+'%</div><span class="mut">US10Y, '+f(R.d10*100,0,1)+' pb w 20 sesji</span></div><div id="g10"></div></section>'+
+  top.map(function(r,i){return '<button class="card sig c4" data-p="'+r.pair+'"><span class="row"><span class="p">'+nice(r.pair)+'</span>'+dots(r)+'</span><span class="'+cl(r.dir)+'" style="font-weight:600">'+wd(r.dir)+'</span> <span class="mut">'+px(r.pair,r.price)+'</span><div id="sg'+i+'" style="margin-top:8px"></div></button>'}).join('')+
+  '<section class="card c5"><h2>Siła walut</h2><p class="s">Średnia przewaga testów na 7 parach każdej waluty</p><div id="gs"></div></section>'+
+  '<section class="card c7"><h2>Mapa par</h2><p class="s">Waluta z wiersza wobec waluty z kolumny. Im mocniejszy kolor, tym więcej testów wskazuje ten sam kierunek.</p><div class="hm" id="gh"></div></section>'+
+  '<section class="card c4"><h2>VIX</h2><p class="s">Strach na giełdzie. Od 25 model przechodzi w tryb ucieczki od ryzyka.</p><div class="big">'+f(R.vix,1)+'</div><div id="gv"></div></section>'+
+  '<section class="card c4"><h2>S&amp;P 500</h2><p class="s">Zmiana w 10 sesji: '+f(R.spx*100,1,1)+'%</p><div class="big">'+Math.round(S.A['.SPX'][n1()]).toLocaleString('pl-PL')+'</div><div id="gx"></div></section>'+
+  '<section class="card c4"><h2>Trafność modelu</h2><p class="s">Po 5 sesjach, odtworzone z ostatnich 2 lat</p><div class="big">'+f(r5.p,0)+'%</div><p class="mut" style="margin:6px 0 12px">W dłuższym teście 2017–2026 było 49%, czyli jak rzut monetą. Traktuj prognozy jak materiał do nauki, a nie sygnały.</p><button id="toV" style="color:var(--acc);font-weight:600">Zobacz sprawdzalność</button></section></div>';
+  line($('g10'),{v:tail(S.A.US10Y),d:tail(S.A.dates),h:210,area:1,fmt:function(z){return f(z,2)+'%'},label:'US10Y'});
+  top.forEach(function(r,i){line($('sg'+i),{v:serP(r.pair).slice(-60),d:tail(S.A.dates).slice(-60),h:96,mini:1,cone:{vol:r.vol,dir:r.dir,n:10},label:nice(r.pair)})});
+  hbars($('gs'),{rows:strength(),fmt:function(v){return f(v,1,1)},rh:43,label:'Siła walut'});
+  line($('gv'),{v:tail(S.A['.VIX']),d:tail(S.A.dates),h:120,ref:25,fmt:function(z){return f(z,0)},label:'VIX'});line($('gx'),{v:tail(S.A['.SPX']),d:tail(S.A.dates),h:120,fmt:function(z){return Math.round(z)+''},label:'S&P 500'});
+  var by={};S.rows.forEach(function(r){by[r.pair]=r});var h='<span></span>'+CCY.map(function(c){return '<span>'+c+'</span>'}).join('');CCY.forEach(function(a){h+='<span>'+a+'</span>';CCY.forEach(function(b){if(a===b){h+='<span>·</span>';return}var r=by[a+b],k=1;if(!r){r=by[b+a];k=-1}if(!r){h+='<span>–</span>';return}var v=r.sum*k,p=Math.min(80,Math.abs(v)*20);h+='<button data-p="'+r.pair+'" aria-label="'+a+' wobec '+b+': '+f(v,0,1)+'" style="background:color-mix(in srgb,'+(v>0?'var(--up)':'var(--dn)')+' '+p+'%,var(--card2))">'+(v?ar(v)+Math.abs(v):'0')+'</button>'})});$('gh').innerHTML=h;
+  m.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){go('pary',b.dataset.p)}});$('toV').onclick=function(){go('wyniki')}}
+
+function why(r,k){var a=r.pair.slice(0,3),b=r.pair.slice(3),c=r.checks[k],w=c>0?a:b;if(r.regime.off&&k!=='mood')return 'Wyłączony, bo rynek ucieka od ryzyka.';
+ if(k==='path'||k==='fresh')return 'Różnica 2Y '+a+'–'+b+' zmieniła się o '+f((k==='path'?r.dL:r.dS)*100,0,1)+' pb'+(c?' na korzyść '+w+'.':', czyli za mało, by coś znaczyło.');
+ if(k==='room')return c?(sgn(r.zL)===c&&Math.abs(r.zL)>=.5?'Kurs nie nadążył jeszcze za ruchem stóp na korzyść '+w+'.':'Kurs przesunął się dalej, niż tłumaczą stopy. To przemawia za '+w+'.'):'Kurs i stopy przesunęły się podobnie.';
+ if(k==='mood')return c?'Obecne warunki sprzyjają '+w+'.':'Obecne warunki nie wyróżniają żadnej z walut.';if(k==='sup')return c?'Kluczowe dane z 14 dni wypadły lepiej dla '+w+'.':'Zaskoczenia z obu krajów się równoważą.';
+ return c?'Dane mocniej wspierają podwyżki po stronie '+w+'.':'Dane z obu krajów wyglądają podobnie.'}
+function soon(cs,days){var t=Date.now();return S.ev.filter(function(e){return cs.indexOf(e.cur)>=0&&e.tier===1&&e.t>t&&e.t<t+days*864e5})}
+function when(d){return new Date(d).toLocaleString('pl-PL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function vPary(m){var L=sorted();if(!S.pair)S.pair=L[0].pair;var r=S.rows.filter(function(x){return x.pair===S.pair})[0]||L[0],p=r.pair,a=p.slice(0,3),b=p.slice(3),w=r.vol*Math.sqrt(10),h=hits(S.rep.filter(function(x){return x.p===p}),5),run=r.dir*r.zP;
+  m.innerHTML='<h1>Pary</h1><p class="lead">Kolorowy klin to kierunek prognozy w typowym zakresie ruchu na 10 sesji.</p><div class="grid"><aside class="card pl c3">'+L.map(function(x){return '<button data-p="'+x.pair+'" aria-pressed="'+(x.pair===p)+'"><b>'+nice(x.pair)+'</b><span class="'+cl(x.dir)+'">'+(x.dir?ar(x.dir)+' '+Math.abs(x.sum):'–')+'</span><small>'+px(x.pair,x.price)+'</small>'+dots(x)+'</button>'}).join('')+'</aside><div class="c9" id="pd"><div class="grid">'+
+  '<section class="card c12"><div class="row"><h2 style="font-size:22px">'+nice(p)+' <span class="'+cl(r.dir)+'" style="font-size:16px">'+wd(r.dir)+'</span></h2><span class="big" style="font-size:24px">'+px(p,r.price)+'</span></div><div class="lg" style="margin-top:6px"><span>Trójkąty: dawne prognozy modelu.</span><span class="up">▲▼ pełny = trafiona</span><span class="dn">△▽ pusty = chybiona</span></div><div id="c1"></div>'+
+  (r.dir?'<div class="facts"><div><small>Typowy zakres za 10 sesji</small><b>'+px(p,r.price*Math.exp(-w))+' – '+px(p,r.price*Math.exp(w))+'</b></div><div><small>Pogląd upada, gdy</small><b>'+(r.checks.path===r.dir?'różnica 2Y wróci do '+f(r.spread-r.dL,2,1)+' pp':'testy zmienią przewagę')+'</b></div><div><small>Moment wejścia</small><b>'+(run>1?'Kurs już ruszył, autor czekałby na cofnięcie':run<-.5?'Kurs cofnął się przeciw prognozie':'Kurs bez wyraźnego rozpędu')+'</b></div><div><small>Trafność na tej parze, 5 sesji</small><b>'+(h.n?f(h.p,0)+'% ('+h.w+' z '+h.n+')':'brak danych')+'</b></div></div>':'')+'</section>'+
+  (function(){var e=soon([a,b],14);return e.length?'<section class="card c12"><h2>Uwaga na publikacje</h2><p class="s" style="margin-bottom:6px">Mogą zmienić pogląd z dnia na dzień.</p>'+e.slice(0,5).map(function(x){return '<div><b>'+esc(x.cur)+'</b> '+esc(x.name)+' <span class="mut">'+esc(when(x.date))+(x.conTxt?', prognoza rynku '+esc(x.conTxt):'')+'</span></div>'}).join('')+'</section>':''})()+
+  myCard(r)+'<section class="card c7"><h2>Różnica rentowności 2Y</h2><p class="s">'+a+' minus '+b+', w punktach procentowych. To ona ma ciągnąć kurs.</p><div id="c2"></div></section><section class="card c5"><h2>Skąd ta prognoza</h2><div style="margin-top:6px">'+Object.keys(CN).filter(function(k){return r.checks[k]!=null}).map(function(k){var c=r.checks[k];return '<div class="t"><span class="'+cl(c)+'">'+ar(c)+'</span><b style="font-weight:600">'+CN[k]+'</b><small>'+why(r,k)+'</small></div>'}).join('')+'</div></section></div></div></div>';
+  var D=tail(S.A.dates),mk=S.rep.filter(function(x){return x.p===p}).map(function(x){return {i:D.indexOf(x.d),dir:x.dir,z:x.z5}}).filter(function(x){return x.i>=0});
+  line($('c1'),{v:serP(p),d:D,h:330,fmt:function(z){return px(p,z)},cone:{vol:r.vol,dir:r.dir,n:10},marks:mk,label:'Kurs '+nice(p)});line($('c2'),{v:serS(p),d:D,h:innerWidth>1080?370:240,area:1,fmt:function(z){return f(z,2,1)},label:'Różnica 2Y'});
+  myBind(m,r);
+  m.querySelectorAll('[data-p]').forEach(function(q){q.onclick=function(){var s=m.querySelector('.pl').scrollTop;S.pair=q.dataset.p;draw();document.querySelector('.pl').scrollTop=s;if(innerWidth<1081)$('pd').scrollIntoView()}})}
+
+function myCard(r){var d=S.A.dates[n1()],o=S.mine.filter(function(x){return x.d===d&&x.p===r.pair})[0],q=S.draft[r.pair]||{why:o?o.why:'',kill:o?o.kill:''};
+  return '<section class="card c12"><div class="row"><h2>Twoja prognoza na 1–2 tygodnie</h2>'+(o?'<span class="'+cl(o.dir)+'" style="font-weight:600">Zapisana: '+wd(o.dir)+'</span>':'')+'</div><p class="s">Zapisz ją, zanim zobaczysz wynik. Po 5 i 10 sesjach porównam Cię z modelem i monetą.</p><div class="form"><label>Dlaczego?<input id="fw" maxlength="400" value="'+esc(q.why)+'" placeholder="np. RBNZ podniesie stopy, a RBA już nie"></label><label>Co skasuje ten pogląd?<input id="fk" maxlength="200" value="'+esc(q.kill)+'" placeholder="np. mocny raport z rynku pracy w Australii"></label><span class="btns"><button class="btn bu" id="fu">▲ '+(o?'Zmień na wzrost':'Zapisz wzrost')+'</button><button class="btn bd" id="fd">▼ '+(o?'Zmień na spadek':'Zapisz spadek')+'</button>'+(o?'<button class="btn" id="fx">Usuń</button>':'')+'</span></div></section>'}
+function myBind(m,r){var g=function(){S.draft[r.pair]={why:$('fw').value,kill:$('fk').value}};$('fw').oninput=$('fk').oninput=g;
+  var put=function(d){return function(){mineAdd(S.mine,S.A,r,d,$('fw').value,$('fk').value);delete S.draft[r.pair];if(!save(MKEY,S.mine))S.err='Przeglądarka nie pozwala zapisywać danych. Prognoza zniknie po zamknięciu.';keep(draw)}};$('fu').onclick=put(1);$('fd').onclick=put(-1);
+  if($('fx'))$('fx').onclick=function(){var d=S.A.dates[n1()];S.mine=S.mine.filter(function(x){return !(x.d===d&&x.p===r.pair)});delete S.draft[r.pair];save(MKEY,S.mine);keep(draw)}}
+function keep(fn){var y=scrollY,p=document.querySelector('.pl'),s=p&&p.scrollTop;fn();scrollTo(0,y);p=document.querySelector('.pl');if(p&&s)p.scrollTop=s}
+
+// --- kalendarz
+function evRows(){var t=Date.now(),L=S.ev.filter(function(x){return (S.low||x.tier<3)&&x.t>t-21*864e5&&x.t<t+15*864e5}),now=false;
+  if(!L.length)return '<tbody><tr><td class="mut">Brak publikacji na liście.</td></tr></tbody>';
+  return '<thead><tr><th>Kiedy</th><th>Waluta</th><th>Publikacja</th><th>Poprz.</th><th>Prognoza rynku</th><th>Wynik</th><th>Zaskoczenie</th><th>Reakcja 2Y</th></tr></thead><tbody>'+L.map(function(x){var r=react(S.A,x),past=x.t<=t,first=!past&&!now;if(first)now=true;
+    var act=x.act!=null&&!x.man?esc(x.actTxt):past&&x.con!=null?'<input class="act" data-k="'+esc(x.ffk)+'" value="'+esc(x.man?x.actTxt:'')+'" aria-label="Wynik: '+esc(x.cur+' '+x.name)+'" placeholder="wpisz">':'–';
+    return '<tr class="'+(past?'':'fut')+(first?' nxt':'')+'"><td>'+esc(when(x.date))+'</td><td><b>'+esc(x.cur)+'</b></td><td class="wrap"><span class="imp '+(x.tier===1?'h':x.tier===2?'m':'')+'" title="'+(x.tier===1?'kluczowe':x.tier===2?'średnie':'mniej ważne')+'"></span><span title="'+esc(x.raw)+'">'+esc(x.name)+'</span></td><td>'+esc(String(x.prev||'–').replace('.',','))+'</td><td>'+(x.conTxt&&x.con!=null?esc(x.conTxt.replace('.',',')):x.mod?'<span class="mut" title="Szacunek statystyczny, nie konsensus rynku. Nie liczy się do bilansu.">≈ '+esc(x.mod)+'</span>':'–')+'</td><td>'+act+'</td><td class="'+cl(x.s||0)+'">'+(x.s==null?'<span class="mut">–</span>':x.s>0?'▲ wspiera '+esc(x.cur):x.s<0?'▼ osłabia '+esc(x.cur):'zgodnie')+'</td><td>'+(r?'<span class="'+(Math.abs(r.z)>=1?cl(r.bp):'mut')+'">'+f(r.bp,0,1)+' pb</span> <span class="mut">'+(Math.abs(r.z)>=1.5?'duża':Math.abs(r.z)>=1?'wyraźna':'zwykła')+'</span>':'<span class="mut">–</span>')+'</td></tr>'}).join('')+'</tbody>'}
+function supBars(){var o=S.sup,k=Object.keys(o);if(!k.length){$('sb').innerHTML='<p class="mut" style="margin:0">Pojawi się po pierwszej kluczowej publikacji, dla której znam prognozę rynku.</p>';return}hbars($('sb'),{rows:k.map(function(c){return {n:c,v:o[c],t:c+': średnio '+f(o[c],1,1)+'\nz '+S.supN[c]+' publikacji'}}).sort(function(a,b){return b.v-a.v}),fmt:function(v){return f(v,1,1)},rh:34,label:'Zaskoczenia'})}
+function srcBox(){var ok=ffFresh(S.cal);$('src').innerHTML='<div class="t"><span class="'+(S.bq.length?'up':'dn')+'">'+(S.bq.length?'✓':'✗')+'</span><b style="font-weight:600">Terminy i wyniki</b><small>'+(S.bq.length?'biquote.io, automatycznie co 10 minut':esc(S.calErr||'Pobieram…'))+'</small></div><div class="t"><span class="'+(ok?'up':'dn')+'">'+(ok?'✓':'✗')+'</span><b style="font-weight:600">Prognozy rynku</b><small>'+(ok?'ForexFactory, bieżący tydzień wczytany':'ForexFactory: brak bieżącego tygodnia')+'</small></div>'+(ONLINE&&S.enc&&S.enc.c&&(!load('dywergencja-haslo',null)||S.pwBad)?'<form id="pwf" style="margin:10px 0"><label class="mut" style="font-size:13px">Hasło do kalendarza<input id="pwi" type="password" autocomplete="current-password"></label><button class="btn" style="margin-top:8px">Odblokuj</button>'+(S.pwBad?'<p class="dn" style="margin:6px 0 0">To hasło nie pasuje.</p>':'')+'</form>':'')+(ok?'':'<p class="mut" style="margin:8px 0 4px">'+(ONLINE?'Możesz też wkleić listę ręcznie:':'Zamknij aplikację i otwórz ją plikiem „Uruchom Dywergencja”. Możesz też wkleić listę ręcznie:')+'</p><ol class="steps"><li><a href="'+FFURL+'" target="_blank" rel="noopener">Otwórz listę ForexFactory</a></li><li>Skopiuj wszystko: Ctrl+A, Ctrl+C</li><li>Wróć tutaj i naciśnij Ctrl+V</li></ol>')}
+function pwBind(){var q=$('pwf');if(q)q.onsubmit=function(e){e.preventDefault();save('dywergencja-haslo',$('pwi').value);openEnc().then(function(){compute();evDraw()})}}
+function evDraw(keepPos){var b=$('evs'),y=b.scrollTop;$('ev').innerHTML=evRows();supBars();srcBox();pwBind();if(keepPos)b.scrollTop=y;else{var n=$('ev').querySelector('.nxt');if(n)b.scrollTop=Math.max(0,n.offsetTop-b.clientHeight*.55)}$('ev').querySelectorAll('.act').forEach(function(i){i.onchange=function(){var e=S.cal[i.dataset.k];if(!e)return;e.actual=i.value.trim().slice(0,20);save(CKEY,S.cal);compute();setTimeout(function(){evDraw(true)},0)}})}
+function calText(t){var j;try{j=JSON.parse(t)}catch(e){j=null}var n=Array.isArray(j)?calMerge(S.cal,j):0,o=$('cm');if(n){save(CKEY,S.cal);compute();evDraw();o.textContent='Wczytane publikacje: '+n+'.'}else o.textContent='To nie wygląda na kalendarz ForexFactory. Skopiuj całą treść strony, od [ do ].'}
+function vKal(m){if($('kal')){evDraw(true);return true}
+  m.innerHTML='<div id="kal"></div><h1>Kalendarz</h1><p class="lead">Rynek rusza się od różnicy między wynikiem a prognozą, a nie od samego wyniku.</p><div class="grid"><section class="card c8"><div class="row"><h2>Publikacje i zaskoczenia</h2><label class="chk"><input type="checkbox" id="lowc"'+(S.low?' checked':'')+'> Pokaż mniej ważne</label></div><p class="s">Wyniki uzupełniają się same. Znak ≈ to szacunek statystyczny, a nie prognoza rynku, więc nie liczy się do zaskoczeń.</p><div class="scroll" id="evs" style="max-height:620px;position:relative"><table id="ev"></table></div></section>'+
+  '<div class="c4 stack"><section class="card"><h2>Bilans zaskoczeń</h2><p class="s">Inflacja, praca i stopy z 14 dni, od −1 do +1. Wchodzi do modelu jako szósty test.</p><div id="sb"></div></section><section class="card"><h2>Skąd są dane</h2><div id="src" style="margin-top:6px"></div><p class="mut" id="cm" role="status" style="margin:0"></p></section></div>'+
+  '<details class="card c12" id="tvd"><summary>Porównaj z kalendarzem TradingView</summary><div class="tradingview-widget-container" id="tv" style="margin-top:12px"><div class="tradingview-widget-container__widget"></div></div><p class="s" style="margin:8px 0 0"><a href="https://pl.tradingview.com/economic-calendar/" target="_blank" rel="noopener nofollow">Kalendarz ekonomiczny</a> od TradingView</p></details></div>';
+  evDraw();$('lowc').onchange=function(){S.low=this.checked;evDraw()};
+  $('tvd').ontoggle=function(){if(!this.open||this.dataset.on)return;this.dataset.on=1;var s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-events.js';s.async=true;s.textContent=JSON.stringify({colorTheme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',isTransparent:true,width:'100%',height:560,locale:'pl',importanceFilter:'0,1',countryFilter:'us,eu,de,gb,jp,ch,ca,au,nz'});s.onerror=function(){$('tv').textContent='Nie udało się wczytać kalendarza TradingView. Może go blokować AdBlock.'};$('tv').append(s)}}
+document.addEventListener('paste',function(e){if(S.view!=='kalendarz'||/INPUT/.test(e.target.tagName))return;var t=e.clipboardData.getData('text');if(t){e.preventDefault();calText(t)}});
+
+function vWyniki(m){var r5=hits(S.rep,5),r10=hits(S.rep,10),l5=hits(S.log,5),yw=0,yn=0,m5=hits(S.mine,5),mm=hits(S.mine.filter(function(r){return r.mdir}).map(function(r){return {d:r.d,z5:r.z5==null?null:r.z5*r.dir*r.mdir}}),5);Object.keys(YR).forEach(function(k){yw+=YR[k][0];yn+=YR[k][1]});
+  function tile(t,h,s){return '<section class="card c3"><h2>'+t+'</h2><div class="big" style="margin-top:8px">'+(h.p==null?'–':f(h.p,0)+'%')+'</div><p class="mut" style="margin:4px 0 0">'+s+'</p></section>'}
+  m.innerHTML='<h1>Sprawdzalność</h1><p class="lead">Prognoza jest trafiona, gdy kurs jest po wskazanej stronie. Liczą się prognozy z przewagą co najmniej 2 testów. 50% to rzut monetą.</p><div class="grid">'+
+  tile('Twoje prognozy',m5,S.mine.length?(m5.n?m5.w+' z '+m5.n+' po 5 sesjach. Model na tych samych: '+f(mm.p,0)+'%.'+(m5.n<30?' Do wniosków potrzeba ok. 30.':''):'Zapisane: '+S.mine.length+'. Pierwszy wynik po 5 sesjach.'):'Zapisz pierwszą w zakładce Pary.')+tile('Model, zapisane na żywo',l5,S.log.length?(l5.n?l5.w+' z '+l5.n+' po 5 sesjach. ':'')+'Czeka na wynik: '+S.log.filter(function(r){return r.z5==null}).length+'. Zapis od '+dt(S.log[0].d,1)+'.':'Pierwszy zapis powstanie, gdy otworzysz aplikację w dzień sesyjny.')+
+  tile('Odtworzone z 2 lat',r5,r5.w+' z '+r5.n+' po 5 sesjach. Po 10 sesjach: '+f(r10.p,0)+'%.')+tile('Test 2017–2026',{p:100*yw/yn},yw+' z '+yn+' po 2 tygodniach. Brak przewagi nad monetą.')+
+  '<section class="card c12"><h2>Który test coś wnosi?</h2><p class="s">Trafność każdego testu osobno, w punktach procentowych od 50%. Lewa kolumna: 2 lata, po 5 sesjach. Prawa: 2017–2026, po 2 tygodniach.</p><div class="two"><div id="wa"></div><div id="wb"></div></div></section>'+
+  '<section class="card c12"><h2>Trafność narastająco</h2><p class="s">Odtworzone prognozy po 5 sesjach. Przerywana linia to 50%.</p><div id="w1"></div></section>'+
+  '<section class="card c6"><h2>Rok po roku</h2><p class="s">Test tygodniowy, wynik po 2 tygodniach</p><div id="w2"></div></section><section class="card c6"><h2>Rozkład wyników</h2><p class="s">Ruch w kierunku prognozy, w typowych odchyleniach 5-sesyjnych. Na prawo od linii: trafione.</p><div id="w3"></div></section>'+
+  '<section class="card c5"><h2>Trafność według par</h2><p class="s">Odchylenie od 50%, w punktach procentowych. Kliknij, żeby otworzyć parę.</p><div id="w4" style="max-height:480px;overflow:auto"></div></section>'+
+  '<section class="card c7"><div class="row" style="margin-bottom:10px"><h2>Dziennik</h2><span class="seg"><button data-t="mine" aria-pressed="'+(S.tab==='mine')+'">Moje</button><button data-t="log" aria-pressed="'+(S.tab==='log')+'">Zapisane</button><button data-t="rep" aria-pressed="'+(S.tab==='rep')+'">Odtworzone</button></span></div><div class="scroll" style="max-height:480px"><table id="w5"></table></div><button id="csv" style="color:var(--acc);font-weight:600;margin-top:12px">Pobierz dziennik CSV</button></section>'+
+  '<section class="card c12"><div class="row"><div><h2>Kopia zapasowa</h2><p class="s" style="margin-bottom:0" id="bm">Twoje prognozy, wyniki i kalendarz są tylko w tej przeglądarce. Pobierz kopię co jakiś czas.</p></div><span class="btns"><button class="btn" id="bo">Pobierz kopię</button><label class="btn">Wczytaj kopię<input type="file" id="bi" accept=".json" hidden></label></span></div></section></div>'+
+  '<p class="foot">Odtworzone prognozy liczą wejście po kursie z następnej sesji i nie używają testu inflacji i pracy, żeby nie podglądać przyszłości. Pary są ze sobą powiązane, więc '+r5.n+' prognoz to w praktyce ok. '+r5.k+' niezależnych tygodni.</p>';
+  var tb=function(o,T){return ['path','fresh','room','mood'].map(function(k){var h=T[k],p=100*h[0]/h[1];return {n:CN[k],v:p-50,t:CN[k]+': '+f(p,1)+'%\n'+h[0]+' z '+h[1]}})},ho={lw:150,rh:34,fmt:function(v){return f(v,1,1)},label:'Trafność testów'};ho.rows=tb(0,S.chk);hbars($('wa'),ho);ho.rows=tb(0,CHK);hbars($('wb'),ho);
+  $('bo').onclick=function(){dl('dywergencja-kopia.json',JSON.stringify({v:1,log:readLog(),mine:S.mine,cal:S.cal}),'application/json')};
+  $('bi').onchange=function(){var q=this.files[0];if(!q)return;q.text().then(function(t){var j=JSON.parse(t);if(j.v!==1||!Array.isArray(j.mine)||!Array.isArray(j.log))throw 0;var ok=function(r){return r&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&PAIRS.indexOf(r.p)>=0&&(r.dir===1||r.dir===-1)&&isFinite(r.px)&&isFinite(r.vol)},key=function(r){return r.d+r.p},mg=function(a,b){var h={};b.filter(ok).concat(a).forEach(function(r){h[key(r)]=r});return Object.keys(h).sort().map(function(k){return h[k]})};S.mine=mg(S.mine,j.mine);save(MKEY,S.mine);writeLog(mg(readLog(),j.log));Object.keys(j.cal||{}).forEach(function(k){var e=j.cal[k];if(e&&calMerge(S.cal,[e])&&e.actual&&S.cal[evId(e)])S.cal[evId(e)].actual=String(e.actual).slice(0,20)});save(CKEY,S.cal);compute();draw();$('bm').textContent='Kopia wczytana.'}).catch(function(){$('bm').textContent='Tego pliku nie da się wczytać. Wybierz kopię pobraną z tej aplikacji.'})};
+  var D={},ds=[],cw=0,cn=0,V=[];S.rep.forEach(function(r){if(r.z5==null)return;if(!D[r.d]){D[r.d]=[0,0];ds.push(r.d)}D[r.d][1]++;if(r.z5>0)D[r.d][0]++});ds.forEach(function(d){cw+=D[d][0];cn+=D[d][1];V.push(100*cw/cn)});
+  var from=Math.min(20,V.length-2);if(V.length>25)line($('w1'),{v:V.slice(from),d:ds.slice(from),h:230,ref:50,fmt:function(z){return f(z,0)+'%'},label:'Trafność narastająco'});
+  cols($('w2'),{rows:Object.keys(YR).map(function(y){var v=100*YR[y][0]/YR[y][1];return {n:innerWidth<720?"'"+y.slice(2):y,v:v,l:f(v,0),c:v>=50?'var(--up)':'var(--dn)',t:y+': '+f(v,1)+'%\n'+YR[y][0]+' z '+YR[y][1]}}),max:65,ref:50,refl:'50%',label:'Trafność rok po roku'});
+  var bins=[];for(var i=0;i<14;i++)bins.push(0);S.rep.forEach(function(r){if(r.z5!=null)bins[Math.max(0,Math.min(13,Math.floor((r.z5+3.5)*2)))]++});cols($('w3'),{rows:bins.map(function(b,i){var a=-3.5+i/2;return {v:b,n:i%2&&i>0?f(a,0,1):'',c:a>=0?'var(--up)':'var(--dn)',t:(i===0?'poniżej −3':i===13?'powyżej +3':f(a,1,1)+' do '+f(a+.5,1,1))+'\n'+b+' prognoz'}}),zero:7,label:'Rozkład wyników'});
+  hbars($('w4'),{rows:PAIRS.map(function(p){var h=hits(S.rep.filter(function(r){return r.p===p}),5);return {n:nice(p),p:p,v:h.n?h.p-50:0,t:nice(p)+': '+f(h.p,0)+'%\n'+h.w+' z '+h.n}}).sort(function(a,b){return b.v-a.v}),lw:66,rh:26,fmt:function(v){return f(v,0,1)},click:function(r){go('pary',r.p)},label:'Trafność par'});
+  var rows=S[S.tab].slice(-150).reverse(),o=function(z){return z==null?'<td class="mut">czeka</td>':'<td class="'+(z>0?'up':'dn')+'">'+(z>0?'✓ ':'✗ ')+f(z,1,1)+'σ</td>'};$('w5').innerHTML=rows.length?'<thead><tr><th>Dzień</th><th>Para</th><th>Prognoza</th><th>Kurs</th><th>Po 5</th><th>Po 10</th>'+(S.tab==='mine'?'<th>Dlaczego</th>':'')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(dt(r.d,1))+'</td><td>'+esc(nice(r.p))+'</td><td class="'+cl(r.dir)+'">'+wd(r.dir)+'</td><td>'+px(r.p,r.px)+'</td>'+o(r.z5)+o(r.z10)+(S.tab==='mine'?'<td class="wrap">'+esc(r.why||'–')+(r.kill?'<br><span class="mut">Pada, gdy: '+esc(r.kill)+'</span>':'')+'</td>':'')+'</tr>'}).join('')+'</tbody>':'<tbody><tr><td class="mut">Nie ma jeszcze zapisanych prognoz.</td></tr></tbody>';
+  m.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var y=scrollY;S.tab=b.dataset.t;draw();scrollTo(0,y)}});
+  $('csv').onclick=function(){var q=function(s){s=String(s||'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};dl('dziennik-prognoz.csv','\ufeffdzien;para;kierunek;przewaga;kurs;po5;po10;dlaczego\n'+S[S.tab].map(function(r){return [r.d,r.p,r.dir>0?'wzrost':'spadek',r.sum==null?'':r.sum,r.px,r.z5==null?'':r.z5.toFixed(2),r.z10==null?'':r.z10.toFixed(2),q(r.why)].join(';')}).join('\n'),'text/csv')}}
+function dl(n,t,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:type}));a.download=n;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)}
+
+function vKraje(m){var M=S.macro.slice().sort(function(a,b){return b.score-a.score}),n=n1();
+  m.innerHTML='<h1>Gospodarki</h1><p class="lead">Rentowność 2-latek pokazuje, czego rynek oczekuje od banku centralnego. Inflacja i bezrobocie mówią, co może go do tego skłonić.</p><div class="grid">'+
+  CCY.map(function(c,i){var v=S.A[Y2[c]];return '<section class="card c3 half"><div class="row"><h2>'+c+'</h2><span class="'+cl(sgn(Math.round((v[n]-v[n-20])*100)))+'" style="font-size:13px;font-weight:600">'+f((v[n]-v[n-20])*100,0,1)+' pb</span></div><div class="big" style="font-size:24px">'+f(v[n],2)+'%</div><div id="k'+i+'"></div></section>'}).join('')+
+  '<section class="card c5"><h2>Presja na stopy</h2><p class="s">Od −5 (obniżki) do +5 (podwyżki)</p><div id="kb"></div></section><section class="card c7"><h2>Inflacja i bezrobocie</h2><p class="s">Dane OECD. W nawiasie wartość sprzed ok. 3 miesięcy.</p><div class="scroll"><table><thead><tr><th></th><th>Inflacja r/r</th><th>Cel</th><th>Bezrobocie</th><th>Okres</th></tr></thead><tbody>'+M.map(function(x){return '<tr><td><b>'+x.c+'</b></td><td>'+f(x.cpi.now,1)+'% <span class="mut">('+f(x.cpi.prev,1)+')</span></td><td>'+f(x.target,1)+'%</td><td>'+f(x.une.now,1)+'% <span class="mut">('+f(x.une.prev,1)+')</span></td><td class="mut">'+esc(x.cpi.per)+'</td></tr>'}).join('')+'</tbody></table></div></section></div><p class="foot">Zmiana w pb dotyczy 20 sesji. Nowozelandzkie 2Y jest przybliżone z obligacji 1- i 5-letnich.</p>';
+  CCY.forEach(function(c,i){line($('k'+i),{v:tail(S.A[Y2[c]]),d:tail(S.A.dates),h:110,fmt:function(z){return f(z,1)},label:'2Y '+c})});
+  hbars($('kb'),{rows:M.map(function(x){return {n:x.c,v:x.score,t:x.c+': '+f(x.score,1,1)+'\ninflacja '+f(x.cpi.now,1)+'% przy celu '+f(x.target,1)+'%'}}),fmt:function(v){return f(v,1,1)},rh:38,label:'Presja na stopy'})}
+
+function draw(){var m=$('m');if(!S.A){m.innerHTML='<div class="load"><h1>'+(S.err?'Nie udało się pobrać danych':'Pobieram notowania…')+'</h1><p class="lead">'+(S.err?'Sprawdź internet i wyłącz AdBlocka dla tej strony. Spróbuję ponownie za chwilę.':'Pierwsze uruchomienie trwa kilka sekund.')+'</p></div>';return}({pulpit:vPulpit,pary:vPary,wyniki:vWyniki,kraje:vKraje,kalendarz:vKal})[S.view](m)||foot(m);
+  status()}
+function foot(m){
+  if(S.err)m.insertAdjacentHTML('afterbegin','<div class="note">'+esc(S.err)+'</div>');
+  m.insertAdjacentHTML('beforeend','<p class="foot">Zasady pochodzą z filmów BeSomebodyFX i poradnika LM Research, a progi liczbowe są interpretacją. Dane: CNBC, OECD, biquote.io i ForexFactory. To narzędzie do nauki, a nie porada inwestycyjna.</p>');
+}
+function status(){if(!S.A)return;
+  document.querySelectorAll('nav button').forEach(function(b){if(b.dataset.v===S.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  var t=S.A.liveTime&&new Date(S.A.liveTime.replace(/([+-]\d\d)(\d\d)$/,'$1:$2')),L=$('live');L.className='live'+(S.online?' on':'');L.innerHTML='<b><i></i>'+(S.online?'Na żywo':S.err?'Bez połączenia':'Łączę…')+'</b>'+(t&&!isNaN(t)?'Notowania z '+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}):'Dane z '+dt(S.A.dates[n1()],1))}
+function setHist(){var r=replayAll(S.H);S.rep=r.rep;S.chk=r.chk}
+function compute(){if(!S.H)return;var sc={};S.macro.forEach(function(x){sc[x.c]=x.score});S.A=merge(S.H,S.L);S.ev=calRows(S.bq,S.cal);var q9=supScores(S.ev);S.sup=q9.v;S.supN=q9.n;S.rows=PAIRS.map(function(p){return analyze(S.A,p,n1(),DAILY,sc,S.sup)}).filter(Boolean);S.log=S.online&&!ONLINE&&S.macroOk&&(S.bq.length||S.calErr)?journal(S.A,sc,S.sup):readLog();if(S.online&&mineVerify(S.mine,S.A))save(MKEY,S.mine)}
+var tH=0,tC=0,tM=0,busy=false,hb=false,cb=false,HKEY='dywergencja-historia-2',WIN=20000;
+function paint(){if(!S.H){draw();return}compute();var ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae.type!=='checkbox')status();else keep(draw)}
+function cache(){if(ONLINE)save(HKEY,{H:S.H,m:S.macro,t:tH,tm:tM})}
+function histJob(){if(hb)return hb;hb=fetchHist().then(function(h){S.H=h;tH=Date.now();setHist();cache()}).finally(function(){hb=false});return hb}
+function macroJob(){if(Date.now()-tM<216e5)return;tM=Date.now();fetchMacro().then(function(m){S.macro=m;S.macroOk=true;cache();paint()}).catch(function(){tM=Date.now()-216e5+6e4;S.macroOk=true})}
+function calJob(){if(cb||Date.now()-tC<6e5)return;cb=true;fetchCal().then(function(x){S.bq=x;tC=Date.now();S.calErr=''}).catch(function(){S.calErr='biquote.io nie odpowiada. Spróbuję ponownie za chwilę.'}).finally(function(){cb=false;paint()})}
+async function sync(){if(busy)return;busy=true;
+  try{var lv=fetchLive();lv.catch(function(){});var old=Date.now()-tH>108e5||(S.H&&S.H.dates[S.H.dates.length-1]<ny().d&&Date.now()-tH>36e5);
+    if(!S.H)await histJob();else if(old)histJob().then(paint).catch(function(){});
+    S.L=await lv;S.online=true;S.err=''}
+  catch(e){S.online=false;S.err='Nie mogę pobrać notowań na żywo. Pokazuję '+(tH?'ostatnie pobrane dane':'zapis z '+(S.H?dt(S.H.dates[S.H.dates.length-1],1):'–'))+' i spróbuję ponownie za chwilę.'}
+  busy=false;paint();macroJob();calJob()}
+// dziennik i zaszyfrowany kalendarz zapisywane na GitHubie, także gdy aplikacja jest zamknięta
+async function pullServer(){var q='?t='+Math.floor(Date.now()/6e5);
+  try{var r=await fetch('dziennik.json'+q);if(r.ok){var j=await r.json();if(Array.isArray(j)){var h={};readLog().concat(j).forEach(function(x){if(x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&PAIRS.indexOf(x.p)>=0&&(x.dir===1||x.dir===-1)&&isFinite(x.px)&&isFinite(x.vol))h[x.d+x.p]=x});var days={};j.forEach(function(x){days[x.d]=1});writeLog(Object.keys(h).sort().map(function(z){return h[z]}).filter(function(x){return !days[x.d]||j.indexOf(x)>=0}))}}}catch(e){}
+  try{var r2=await fetch('kalendarz.enc.json'+q);S.enc=r2.ok?await r2.json():null}catch(e){}await openEnc()}
+async function openEnc(){S.pwBad=false;var pw=load('dywergencja-haslo',null);if(!S.enc||!S.enc.c||!pw)return false;try{var o=await unseal(S.enc,pw);Object.keys(o).forEach(function(k){var e=o[k],id=e&&calMerge(S.cal,[e])?evId(e):null;if(id&&e.actual&&!S.cal[id].actual)S.cal[id].actual=String(e.actual).slice(0,20)});save(CKEY,S.cal);return true}catch(e){S.pwBad=true;return false}}
+tip=$('tip');if(SNAP){S.H=clean(SNAP)}else{var c0=load(HKEY,null);if(c0&&c0.H&&c0.H.dates){S.H=c0.H;S.macro=c0.m||[];S.macroOk=S.macro.length>0;tH=c0.t||0;tM=c0.tm||0}}if(S.H){setHist()}compute();draw();
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){hideTip();go(b.dataset.v)}});var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var a=document.activeElement;if(!(a&&a.tagName==='INPUT'))keep(draw)},150)});
+sync();setInterval(function(){if(!document.hidden)sync()},WIN);document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
+if(ONLINE){pullServer().then(paint);setInterval(function(){if(!document.hidden)pullServer().then(paint)},18e5);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}
+
+</script></body></html>
